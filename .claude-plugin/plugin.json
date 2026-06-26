@@ -1,0 +1,8 @@
+{
+  "name": "flutter-quality",
+  "version": "1.0.0",
+  "description": "Guard against Dart complexity creep — diff cyclomatic/cognitive complexity of changed files vs git and flag regressions before a PR.",
+  "repository": "https://github.com/ddikman/flutter-code-quality-plugin",
+  "license": "MIT",
+  "keywords": ["dart", "flutter", "code-quality", "complexity"]
+}

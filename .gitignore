@@ -1,0 +1,5 @@
+# macOS
+.DS_Store
+
+# Code-quality output — the helper writes this into consuming repos; never committed
+.context/

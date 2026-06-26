@@ -1,0 +1,12 @@
+{
+  "name": "flutter-tooling",
+  "owner": { "name": "David Dikman" },
+  "description": "Flutter/Dart developer tooling plugins.",
+  "plugins": [
+    {
+      "name": "flutter-quality",
+      "source": "./",
+      "description": "Dart complexity-creep guard."
+    }
+  ]
+}

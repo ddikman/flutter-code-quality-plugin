@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Launcher for the flutter-quality plugin's code-quality-baseline skill.
+#
+# Resolves the analyzer cleverly so no project needs splendid_code_quality in its
+# pubspec: it prefers `fvm` when the repo uses it (else plain `dart`), reuses a
+# global activation of splendid_code_quality if present, and activates it once if
+# missing. Then it forwards check/baseline/compare to the bundled Dart helper.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+HELPER="$ROOT/skills/code-quality-baseline/scripts/code_quality.dart"
+
+# 1. Pick the Dart launcher: prefer fvm when this repo uses it, else plain dart.
+if command -v fvm >/dev/null 2>&1 && { [ -f .fvmrc ] || [ -d .fvm ]; }; then
+  DART="fvm dart"
+elif command -v dart >/dev/null 2>&1; then
+  DART="dart"
+else
+  echo "flutter-quality: need a Dart SDK on PATH ('dart' or 'fvm')." >&2
+  exit 1
+fi
+
+# No arguments → show the helper's usage (no analyzer needed for that).
+if [ "$#" -eq 0 ]; then exec $DART run "$HELPER"; fi
+
+# 2. Reuse a global activation if present, otherwise install it once.
+if ! $DART pub global list 2>/dev/null | grep -q '^splendid_code_quality '; then
+  echo "flutter-quality: activating splendid_code_quality globally (one-time)…" >&2
+  $DART pub global activate splendid_code_quality 1>&2
+fi
+RUNNER="$DART pub global run splendid_code_quality"
+
+# 3. Raw analyzer passthrough: `flutter-quality cli complexity lib/`
+if [ "${1:-}" = "cli" ]; then shift; exec $RUNNER "$@"; fi
+
+# 4. check / baseline / compare → orchestrator. Mode stays first; --runner appended after.
+exec $DART run "$HELPER" "$@" --runner "$RUNNER"
