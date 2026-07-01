@@ -70,6 +70,35 @@ Once installed, Claude invokes the skill automatically when you finish a Dart ch
 See [`skills/code-quality-baseline/SKILL.md`](skills/code-quality-baseline/SKILL.md) for the full
 workflow and the "when a regression is flagged, simplify" guidance.
 
+## Use it with Codex, Cursor, or any agent
+
+The plugin *packaging* — the marketplace listing and the auto-loading skill — is specific to Claude Code.
+The `flutter-quality` command it wraps, though, is an ordinary CLI that works with any coding agent (or on
+its own):
+
+1. **Clone the repo and add its `bin/` to your `PATH`.** The launcher locates its bundled Dart helper
+   relative to the repo, so add the *directory* — don't copy or symlink the single file, or it won't find
+   the helper:
+
+   ```bash
+   git clone https://github.com/ddikman/flutter-code-quality-plugin.git
+   # persist by adding this to ~/.zshrc or ~/.bashrc:
+   export PATH="$PATH:$(pwd)/flutter-code-quality-plugin/bin"
+   ```
+
+   You still need a Dart/Flutter SDK on `PATH` (see [Requirements](#requirements)); the analyzer installs
+   itself on first run.
+
+2. **Point your agent at it** by adding the "Before opening a PR" snippet from the **Activate it in
+   another repo's `AGENTS.md` / `CLAUDE.md`** section (just below) to that agent's instructions file:
+
+   - **Codex** — a root `AGENTS.md` (or `~/.codex/AGENTS.md` to apply it in every project).
+   - **Cursor** — a rule under `.cursor/rules/` (e.g. `flutter-quality.mdc`), or a root `AGENTS.md`.
+
+The snippet just tells the agent to run `flutter-quality check` after it changes Dart code — the same
+behavior Claude Code gets from the skill. And because it's a plain CLI, you can run `flutter-quality
+check` yourself or drop it into a pre-commit hook or CI step, no agent required.
+
 ## Activate it in another repo's `AGENTS.md` / `CLAUDE.md`
 
 Installing the plugin is enough for Claude to use the skill on its own. To make it a deterministic gate,

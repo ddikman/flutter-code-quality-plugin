@@ -9,6 +9,10 @@ that is what Claude Code's marketplace reads to offer an update.
 
 ## [Unreleased]
 
+### Added
+- Docs: how to use the `flutter-quality` CLI with other agents (Codex, Cursor) or standalone —
+  clone the repo, add `bin/` to `PATH`, and wire the check into the agent's instructions file.
+
 ## [1.0.0] - 2026-06-30
 
 Initial stable release.
